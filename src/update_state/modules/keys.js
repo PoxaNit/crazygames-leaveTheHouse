@@ -7,13 +7,15 @@ function keys () {
 
     if (keys) {
 
+	game_state.player.collected_key = true;
+
 	keys.forEach(k => {
 
 	    game_state.map.layout[k.row][k.col] = 0;
 
 	});
 
-    }
+    } else if (game_state.player.collected_key) game_state.player.collected_key = false;
 
     const number_keys = game_state.map.layout.flat().filter(tile => tile === 4).length;
 

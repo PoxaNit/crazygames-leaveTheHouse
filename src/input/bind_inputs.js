@@ -7,23 +7,21 @@ const btn_sound = document.getElementById('btn-sound');
 
 function update_sound_ui() {
     if (btn_sound) {
-        btn_sound.textContent = game_state.muted_audio ? 'SOUND: OFF' : 'SOUND: ON';
+        btn_sound.textContent = game_state.audio_muted ? 'SOUND: OFF' : 'SOUND: ON';
     }
 }
 
 function set_audio_muted(muted) {
-    game_state.muted_audio = Boolean(muted);
-console.log('game_state.audio_muted: ', game_state.audio_muted)
+    game_state.audio_muted = Boolean(muted);
     update_sound_ui();
-/*
-    if (game_state.muted_audio && game_state.assets?.sounds) {
+
+    if (game_state.audio_muted && game_state.assets?.sounds) {
         Object.values(game_state.assets.sounds).forEach(sound => {
             if (sound && !sound.paused) {
                 sound.pause();
             }
         });
     }
-*/
 }
 
 function bind_inputs() {
@@ -38,7 +36,6 @@ function bind_inputs() {
         set_audio_muted(!game_state.audio_muted);
     });
 
-    // Sync with CrazyGames SDK safely so it never blocks the buttons above
     try {
         const sdk_game = window.CrazyGames?.SDK?.game;
         if (sdk_game) {
