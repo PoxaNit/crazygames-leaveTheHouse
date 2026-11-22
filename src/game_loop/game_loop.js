@@ -22,9 +22,10 @@ function game_loop () {
     }
 
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    if (game_state.game_running) {
+    if (game_state.game_running && !game_state.is_ad_playing) {
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
 	if (game_state.match_status === 'menu') {
 

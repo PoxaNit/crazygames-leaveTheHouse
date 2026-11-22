@@ -16,6 +16,7 @@ function start_game () {
     const map_copy = structuredClone(map);
 
     const standard_game_state = {
+      is_ad_playing: false,
       audio_muted: keep_muted,
       game_running: true,
       match_status: 'menu', // menu, playing, victory, game over

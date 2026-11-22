@@ -2,6 +2,7 @@ import input_state from '../../input/input_state/input_state.js';
 import game_state from '../../game_state/game_state.js';
 import entity_is_in_area from '../../systems/collisions/entity_is_in_area.js';
 import process_movement from '../../systems/movement/process_movement.js';
+import { show_midgame_ad_if_needed } from '../../sdk/ad_manager.js';
 
 const game_message = document.getElementById('game_message');
 
@@ -65,6 +66,8 @@ function monster () {
 
 
         if (game_state.time.game_over_timer >= 2.5) {
+
+	    show_midgame_ad_if_needed(() => {});
 
 	    game_state.match_status = 'menu';
 
