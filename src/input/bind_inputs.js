@@ -34,6 +34,7 @@ function bind_inputs() {
         btn_play.blur();
         start_game();
         game_state.match_status = 'playing';
+	window.CrazyGames?.SDK?.game?.gameplayStart();
     });
 
     btn_sound?.addEventListener('click', () => {

@@ -64,13 +64,14 @@ function monster () {
 
 	game_message.textContent = 'Game Over!';
 
+	window.CrazyGames?.SDK?.game?.gameplayStop();
 
 	game_state.time.game_over_timer += game_state.time.delta_time;
 
 
         if (game_state.time.game_over_timer >= 2.5) {
 
-	    revive_menu.style.display = 'flex';
+	    if (!game_state.revived) revive_menu.style.display = 'flex';
 
 	    game_state.time.revive_menu_timer -= game_state.time.delta_time;
 
@@ -83,9 +84,15 @@ function monster () {
 
 	    	revive_menu.style.display = 'none';
 
-	    	show_midgame_ad_if_needed(() => {});
+	        show_midgame_ad_if_needed(() => {});
 
 		game_state.match_status = 'menu';
+
+	    } else if (game_state.revived) {
+
+		game_state.match_status = 'menu';
+
+	        show_midgame_ad_if_needed(() => {});
 
 	    }
 

@@ -17,10 +17,8 @@ function start_game () {
 
     const standard_game_state = {
       is_ad_playing: false,
-      player_revived: {
-	revived: false,
-	keys_to_save: [] // ex: [{x, y}, ...]
-      },
+      revived: false,
+      collected_keys: [], // ex: [[row, col], ...]
       audio_muted: keep_muted,
       game_running: true,
       match_status: 'menu', // menu, playing, victory, game over

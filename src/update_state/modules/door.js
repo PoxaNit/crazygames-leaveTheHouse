@@ -36,6 +36,8 @@ function door () {
 
 	game_state.match_status = 'victory';
 
+	window.CrazyGames?.SDK?.game?.gameplayStop();
+
 	game_message.textContent = 'Victory!';
 
 	game_state.player.moveable = false;

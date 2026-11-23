@@ -6,6 +6,7 @@ import start_game from './game_state/start_game.js';
 if (window.CrazyGames?.SDK) {
     try {
         await window.CrazyGames.SDK.init();
+        window.CrazyGames.SDK.game?.loadingStart();
     } catch (err) {
         console.warn('CrazyGames SDK init failed:', err);
     }
@@ -16,6 +17,8 @@ start_game();
 await load_assets();
 
 bind_inputs();
+
+window.CrazyGames?.SDK?.game?.loadingStop();
 
 game_loop();
 

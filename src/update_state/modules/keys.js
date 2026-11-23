@@ -12,6 +12,7 @@ function keys () {
 	keys.forEach(k => {
 
 	    game_state.map.layout[k.row][k.col] = 0;
+	    game_state.collected_keys.push([k.row, k.col]);
 
 	});
 
