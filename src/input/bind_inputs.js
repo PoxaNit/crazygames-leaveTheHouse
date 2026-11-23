@@ -1,6 +1,11 @@
 import game_state from '../game_state/game_state.js';
 import start_game from '../game_state/start_game.js';
 import input_state from './input_state/input_state.js';
+import bind_revive_menu from './bind_revive_menu.js';
+
+
+bind_revive_menu();
+
 
 const btn_play = document.getElementById('btn-play');
 const btn_sound = document.getElementById('btn-sound');

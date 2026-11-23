@@ -5,6 +5,9 @@ import process_movement from '../../systems/movement/process_movement.js';
 import { show_midgame_ad_if_needed } from '../../sdk/ad_manager.js';
 
 const game_message = document.getElementById('game_message');
+const revive_menu = document.getElementById('revive-menu');
+
+const revive_timer_text = document.getElementById('revive-timer-text');
 
 function monster () {
 
@@ -67,9 +70,24 @@ function monster () {
 
         if (game_state.time.game_over_timer >= 2.5) {
 
-	    show_midgame_ad_if_needed(() => {});
+	    revive_menu.style.display = 'flex';
 
-	    game_state.match_status = 'menu';
+	    game_state.time.revive_menu_timer -= game_state.time.delta_time;
+
+
+	    const seconds_left = Math.max(0, Math.ceil(game_state.time.revive_menu_timer));
+
+	    revive_timer_text.textContent = `Closing in ${seconds_left}s...`;
+
+	    if (game_state.time.revive_menu_timer <= 0.0) {
+
+	    	revive_menu.style.display = 'none';
+
+	    	show_midgame_ad_if_needed(() => {});
+
+		game_state.match_status = 'menu';
+
+	    }
 
         }
 
@@ -78,3 +96,4 @@ function monster () {
 }
 
 export default monster;
+

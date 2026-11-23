@@ -17,6 +17,10 @@ function start_game () {
 
     const standard_game_state = {
       is_ad_playing: false,
+      player_revived: {
+	revived: false,
+	keys_to_save: [] // ex: [{x, y}, ...]
+      },
       audio_muted: keep_muted,
       game_running: true,
       match_status: 'menu', // menu, playing, victory, game over
@@ -28,7 +32,8 @@ function start_game () {
 	last_player_position_timer: 0,
 	game_over_timer: 0,
 	victory_timer: 0,
-	creaky_wood_timer: 0
+	creaky_wood_timer: 0,
+	revive_menu_timer: 5 // seconds
       },
       assets: assets,
       map: map_copy,
