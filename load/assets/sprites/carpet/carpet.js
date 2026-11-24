@@ -6,7 +6,7 @@ function carpet () {
 
         const carpet_img = new Image();
 
-        carpet_img.src = 'assets/sprites/carpet/leave_the_house_carpet_sheet_1.png';
+        carpet_img.src = './assets/sprites/carpet/leave_the_house_carpet_sheet_1.png';
 
         carpet_img.onload = () => {
 

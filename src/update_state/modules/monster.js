@@ -84,7 +84,7 @@ function monster () {
 
 	    	revive_menu.style.display = 'none';
 
-	        show_midgame_ad_if_needed(() => {});
+//	        show_midgame_ad_if_needed(() => {});
 
 		game_state.match_status = 'menu';
 
@@ -92,7 +92,7 @@ function monster () {
 
 		game_state.match_status = 'menu';
 
-	        show_midgame_ad_if_needed(() => {});
+//	        show_midgame_ad_if_needed(() => {});
 
 	    }
 

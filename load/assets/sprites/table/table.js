@@ -6,7 +6,7 @@ function table () {
 
         const table_img = new Image();
 
-        table_img.src = 'assets/sprites/table/leave_the_house_table_sheet_1.png';
+        table_img.src = './assets/sprites/table/leave_the_house_table_sheet_1.png';
 
         table_img.onload = () => {
 

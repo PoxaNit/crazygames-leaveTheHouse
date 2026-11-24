@@ -6,7 +6,7 @@ function wall () {
 
 	const wall_img = new Image();
 
-	wall_img.src = 'assets/sprites/wall/leave_the_house_stone_wall_1.png';
+	wall_img.src = './assets/sprites/wall/leave_the_house_stone_wall_1.png';
 
 	wall_img.onload = () => {
 

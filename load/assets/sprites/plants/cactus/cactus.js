@@ -6,7 +6,7 @@ function cactus () {
 
         const cactus_img = new Image();
 
-        cactus_img.src = '../../../../../assets/sprites/plants/cactus/leave_the_house_furniture_cactus_1.png';
+        cactus_img.src = './assets/sprites/plants/cactus/leave_the_house_furniture_cactus_1.png';
 
         cactus_img.onload = () => {
 

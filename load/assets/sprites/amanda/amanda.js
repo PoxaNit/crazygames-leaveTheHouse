@@ -6,7 +6,7 @@ function amanda () {
 
 	const amanda_img = new Image();
 
-	amanda_img.src = 'assets/sprites/amanda/leave_the_house_amanda_sheet_1.png';
+	amanda_img.src = './assets/sprites/amanda/leave_the_house_amanda_sheet_1.png';
 
 	amanda_img.onload = () => {
 

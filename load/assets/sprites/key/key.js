@@ -6,7 +6,7 @@ function key () {
 
 	const key_img = new Image();
 
-	key_img.src = 'assets/sprites/key/leave_the_house_key_1.png';
+	key_img.src = './assets/sprites/key/leave_the_house_key_1.png';
 
 	key_img.onload = () => {
 

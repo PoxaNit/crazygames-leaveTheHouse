@@ -6,7 +6,7 @@ function bed () {
 
 	const bed_img = new Image();
 
-	bed_img.src = 'assets/sprites/bed/leave_the_house_bed_sheet_1.png';
+	bed_img.src = './assets/sprites/bed/leave_the_house_bed_sheet_1.png';
 
 	bed_img.onload = () => {
 

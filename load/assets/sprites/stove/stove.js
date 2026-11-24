@@ -6,7 +6,7 @@ function stove () {
 
         const stove_img = new Image();
 
-        stove_img.src = 'assets/sprites/stove/leave_the_house_stove_sheet_1.png';
+        stove_img.src = './assets/sprites/stove/leave_the_house_stove_sheet_1.png';
 
         stove_img.onload = () => {
 

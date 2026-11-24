@@ -6,7 +6,7 @@ function floor () {
 
 	const floor_img = new Image();
 
-	floor_img.src = 'assets/sprites/floor/leave_the_house_wooden_floor_1.png';
+	floor_img.src = './assets/sprites/floor/leave_the_house_wooden_floor_1.png';
 
 	floor_img.onload = () => {
 

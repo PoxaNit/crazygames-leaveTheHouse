@@ -6,7 +6,7 @@ function door () {
 
         const door_img = new Image();
 
-        door_img.src = 'assets/sprites/door/leave_the_house_door_sheet_1.png';
+        door_img.src = './assets/sprites/door/leave_the_house_door_sheet_1.png';
 
         door_img.onload = () => {
 

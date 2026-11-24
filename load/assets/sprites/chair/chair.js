@@ -6,7 +6,7 @@ function chair () {
 
         const chair_img = new Image();
 
-        chair_img.src = 'assets/sprites/chair/leave_the_house_chair_sheet_1.png';
+        chair_img.src = './assets/sprites/chair/leave_the_house_chair_sheet_1.png';
 
         chair_img.onload = () => {
 

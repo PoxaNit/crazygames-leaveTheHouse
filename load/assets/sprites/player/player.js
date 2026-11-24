@@ -6,7 +6,7 @@ function player () {
 
 	const player_img = new Image();
 
-	player_img.src = 'assets/sprites/player/leave_the_house_player_sheet_1.png';
+	player_img.src = './assets/sprites/player/leave_the_house_player_sheet_1.png';
 
 	player_img.onload = () => {
 
