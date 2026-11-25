@@ -46,7 +46,10 @@ function monster () {
 	(game_state.monster.y + game_state.monster.height) > game_state.player.y
     ) {
 
-	game_state.monster.state.action = 'captured_player';
+        if (game_state.monster.state.action !== 'captured_player') {
+            window.CrazyGames?.SDK?.game?.gameplayStop();
+            game_state.monster.state.action = 'captured_player';
+        }
 
     };
 
@@ -63,8 +66,6 @@ function monster () {
 	game_state.player.moveable = false;
 
 	game_message.textContent = 'Game Over!';
-
-	window.CrazyGames?.SDK?.game?.gameplayStop();
 
 	game_state.time.game_over_timer += game_state.time.delta_time;
 
