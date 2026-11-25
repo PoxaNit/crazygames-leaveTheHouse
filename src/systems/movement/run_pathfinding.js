@@ -1,4 +1,3 @@
-
 import game_state from '../../game_state/game_state.js';
 import move_entity from './move_entity.js';
 import get_tile_at_position from '../collisions/get_tile_at_position.js';

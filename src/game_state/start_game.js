@@ -116,7 +116,7 @@ function start_game () {
 
     Object.assign(game_state, standard_game_state);
 
-    init_map_physics();
+//    init_map_physics();
 
 }
 
