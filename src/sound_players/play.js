@@ -4,6 +4,8 @@ import creaky_wood from './creaky_wood/creaky_wood.js';
 import key_collecting from './key_collecting/key_collecting.js';
 import screaming from './screaming/screaming.js';
 
+const game_message = document.getElementById('game_message');
+
 function play () {
 
     if (game_state.audio_muted) return;

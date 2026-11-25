@@ -1,65 +1,12 @@
 import game_state from '../game_state/game_state.js';
 import start_game from '../game_state/start_game.js';
 import input_state from './input_state/input_state.js';
+import bind_main_menu from './bind_main_menu.js';
 import bind_revive_menu from './bind_revive_menu.js';
 
-
-bind_revive_menu();
-
-
-const btn_play = document.getElementById('btn-play');
-const btn_sound = document.getElementById('btn-sound');
-
-function update_sound_ui() {
-    if (btn_sound) {
-        btn_sound.textContent = game_state.audio_muted ? 'SOUND: OFF' : 'SOUND: ON';
-    }
-}
-
-function set_audio_muted(muted) {
-    game_state.audio_muted = Boolean(muted);
-    update_sound_ui();
-
-    if (game_state.audio_muted && game_state.assets?.sounds) {
-        Object.values(game_state.assets.sounds).forEach(sound => {
-            if (sound && !sound.paused) {
-                sound.pause();
-            }
-        });
-    }
-}
-
 function bind_inputs() {
-    btn_play?.addEventListener('click', () => {
-        btn_play.blur();
-        start_game();
-        game_state.match_status = 'playing';
-	window.CrazyGames?.SDK?.game?.gameplayStart();
-    });
-
-    btn_sound?.addEventListener('click', () => {
-        btn_sound.blur();
-        set_audio_muted(!game_state.audio_muted);
-    });
-
-    try {
-        const sdk_game = window.CrazyGames?.SDK?.game;
-        if (sdk_game) {
-            if (typeof sdk_game.settings?.muteAudio === 'boolean') {
-                set_audio_muted(sdk_game.settings.muteAudio);
-            }
-
-            sdk_game.addSettingsChangeListener?.((settings) => {
-                if (typeof settings?.muteAudio === 'boolean') {
-                    set_audio_muted(settings.muteAudio);
-                }
-            });
-        }
-    } catch (err) {
-        console.warn('SDK settings skipped:', err.message);
-    }
-
-    update_sound_ui();
+    bind_main_menu();
+    bind_revive_menu();
 
     document.addEventListener('keydown', e => {
         if (e.key === 'ArrowUp' || e.key === 'Up') input_state.up_arrow = true;

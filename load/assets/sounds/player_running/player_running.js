@@ -1,15 +1,13 @@
-import game_state from '../../../../src/game_state/game_state.js';
+import sounds from '../../../../src/game_state/assets/sounds/sounds.js';
 
 function player_running() {
     return new Promise((resolve) => {
-        const audio = new Audio('./assets/sounds/player_running/liecio-running-and-walking-on-clogs-wooden-floor-297347.mp3');
+        const audio = new Audio('./assets/sounds/player_running/player_running.mp3');
         audio.preload = 'auto';
 
         audio.addEventListener('canplaythrough', () => {
-            if (!game_state.assets) game_state.assets = {};
-            if (!game_state.assets.sounds) game_state.assets.sounds = {};
 
-            game_state.assets.sounds.player_running = audio;
+            sounds.player_running = audio;
             resolve(audio);
         }, { once: true });
 
