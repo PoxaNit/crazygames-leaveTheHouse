@@ -1,5 +1,7 @@
 import load_assets from '../load/assets/load_assets.js';
 import game_loop from './game_loop/game_loop.js';
+import start_game from './game_state/start_game.js';
+import game_state from './game_state/game_state.js';
 import bind_inputs from './input/bind_inputs.js';
 
 if (window.CrazyGames?.SDK) {
@@ -15,7 +17,11 @@ await load_assets();
 
 bind_inputs();
 
-setTimeout(() => window.CrazyGames?.SDK?.game?.loadingStop(), 1200);
+start_game();
+
+game_state.match_status = 'menu';
+
+window.CrazyGames?.SDK?.game?.loadingStop();
 
 game_loop();
 
