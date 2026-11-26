@@ -1,7 +1,6 @@
 import game_state from '../../game_state/game_state.js';
 
-const START_SEC = 1.0;
-const END_SEC = 2.5;
+let is_starting = false;
 
 function player_running() {
     const sound = game_state.assets?.sounds?.player_running;
@@ -13,17 +12,25 @@ function player_running() {
         game_state.player.state?.action === 'running';
 
     if (is_running && !game_state.audio_muted && game_state.match_status === 'playing') {
-        if (sound.currentTime < START_SEC || sound.currentTime >= END_SEC) {
-            sound.currentTime = START_SEC;
-        }
+        sound.loop = true;
 
-        if (sound.paused) {
-            sound.play().catch(() => {});
+        if (sound.paused && !is_starting) {
+            is_starting = true;
+            sound.muted = false;
+            sound.volume = 1;
+            sound.play()
+                .then(() => {
+                    is_starting = false;
+                })
+                .catch(() => {
+                    is_starting = false;
+                });
         }
     } else {
+        is_starting = false;
         if (!sound.paused) {
             sound.pause();
-            sound.currentTime = START_SEC;
+            sound.currentTime = 0;
         }
     }
 }
