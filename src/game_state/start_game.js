@@ -19,6 +19,7 @@ function start_game () {
       is_ad_playing: false,
       revived: false,
       collected_keys: [], // ex: [[row, col], ...]
+      total_keys: 10,
       audio_muted: keep_muted,
       game_running: true,
       match_status: 'menu', // menu, playing, victory, game over

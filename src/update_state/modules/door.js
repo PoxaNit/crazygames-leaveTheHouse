@@ -3,6 +3,12 @@ import check_tile_collision from '../../systems/collisions/check_tile_collision.
 
 const game_message = document.getElementById('game_message');
 
+const game_message2 = document.getElementById('game_message2');
+
+let game_message2_timer = 0;
+
+let must_show_game_message2 = false;
+
 function door () {
 
     let player = game_state.player;
@@ -58,7 +64,34 @@ function door () {
 
 	}
 
-    };
+    } else if (
+	check_tile_collision(player, 6) ||
+	check_tile_collision(player, 7)
+    ) {
+
+	if ((game_state.player.state.action === 'walking' || game_state.player.state.action === 'running') && game_state.player.state.direction.includes('down')) {
+
+	    game_message2_timer = 0;
+console.log('The Door is Locked!')
+	    game_message2.textContent = 'The Door is Locked!';
+
+	    must_show_game_message2 = true;
+
+	} else if (must_show_game_message2) {
+
+	    game_message2_timer += game_state.time.delta_time;
+
+	    if (game_message2_timer >= 2.0) {
+
+	        game_message2.textContent = '';
+
+	        must_show_game_message2 = false;
+
+	    }
+
+	}
+
+    }
 
 
 }
