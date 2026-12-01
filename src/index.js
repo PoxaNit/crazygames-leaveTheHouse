@@ -4,6 +4,8 @@ import start_game from './game_state/start_game.js';
 import game_state from './game_state/game_state.js';
 import bind_inputs from './input/bind_inputs.js';
 
+const btn_play = document.getElementById('btn-play');
+
 if (window.CrazyGames?.SDK) {
     try {
         await window.CrazyGames.SDK.init();
@@ -14,6 +16,11 @@ if (window.CrazyGames?.SDK) {
 }
 
 await load_assets();
+
+if (btn_play) {
+    btn_play.disabled = false;
+    btn_play.textContent = 'PLAY';
+}
 
 bind_inputs();
 
