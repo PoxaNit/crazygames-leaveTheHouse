@@ -194,6 +194,24 @@
             font-size: 14px;
             color: #c9b8a8;
         }
+
+        #controls-guide {
+            margin-top: 28px;
+            padding: 10px 18px;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(235, 235, 235, 0.25);
+            font-size: 13px;
+            color: #c9b8a8;
+            text-align: center;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+        }
+
+        #controls-guide span {
+            color: #ebebeb;
+            font-weight: bold;
+        }
+
     </style>
     <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
   </head>
@@ -211,6 +229,9 @@
             <h1>AMANDA'S HOUSE</h1>
             <button id="btn-play" class="menu-btn" disabled>Loading...</button>
             <button id="btn-sound" class="menu-btn">SOUND: ON</button>
+	    <div id="controls-guide">
+                <span>ARROW KEYS</span>: Move &nbsp;|&nbsp; <span>HOLD R</span>: Run (makes noise) &nbsp;|&nbsp; <span>P</span>: Pause
+            </div>
         </div>
 
         <!-- Revive Popup Menu -->
