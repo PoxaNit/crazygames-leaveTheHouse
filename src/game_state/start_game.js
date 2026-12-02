@@ -22,7 +22,8 @@ function start_game () {
       total_keys: 10,
       audio_muted: keep_muted,
       game_running: true,
-      match_status: 'menu', // menu, playing, victory, game over
+      match_status: 'menu', // menu, playing, victory, game over, paused
+      paused_sound: [],
       solid_tiles: [1, 6, 7, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38], // to define obstacles
       time: {
 	last_frame_time: performance.now(),

@@ -15,8 +15,6 @@ function bind_revive_menu() {
     btn_revive?.addEventListener('click', () => {
         btn_revive.blur();
 
-        if (revive_menu) revive_menu.style.display = 'none';
-
         const saved_keys = [...game_state.collected_keys];
 
 //        show_rewarded_ad(

@@ -3,10 +3,12 @@ import start_game from '../game_state/start_game.js';
 import input_state from './input_state/input_state.js';
 import bind_main_menu from './bind_main_menu.js';
 import bind_revive_menu from './bind_revive_menu.js';
+import bind_pause_menu from './bind_pause_menu.js';
 
 function bind_inputs() {
     bind_main_menu();
     bind_revive_menu();
+    bind_pause_menu();
 
     document.addEventListener('keydown', e => {
         if (e.key === 'ArrowUp' || e.key === 'Up') input_state.up_arrow = true;

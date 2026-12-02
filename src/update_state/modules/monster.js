@@ -69,36 +69,6 @@ function monster () {
 
 	game_state.time.game_over_timer += game_state.time.delta_time;
 
-
-        if (game_state.time.game_over_timer >= 2.5) {
-
-	    if (!game_state.revived) revive_menu.style.display = 'flex';
-
-	    game_state.time.revive_menu_timer -= game_state.time.delta_time;
-
-
-	    const seconds_left = Math.max(0, Math.ceil(game_state.time.revive_menu_timer));
-
-	    revive_timer_text.textContent = `Closing in ${seconds_left}s...`;
-
-	    if (game_state.time.revive_menu_timer <= 0.0) {
-
-	    	revive_menu.style.display = 'none';
-
-//	        show_midgame_ad_if_needed(() => {});
-
-		game_state.match_status = 'menu';
-
-	    } else if (game_state.revived) {
-
-		game_state.match_status = 'menu';
-
-//	        show_midgame_ad_if_needed(() => {});
-
-	    }
-
-        }
-
     }
 
 }

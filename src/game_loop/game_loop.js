@@ -2,6 +2,7 @@ import update_state from '../update_state/update_state.js';
 import draw from '../drawers/draw.js';
 import play from '../sound_players/play.js';
 import game_state from '../game_state/game_state.js';
+import ui from '../systems/ui/ui.js';
 
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
@@ -21,6 +22,8 @@ function game_loop() {
     }
 
     last_time = current_time - (elapsed % FRAME_DURATION);
+
+    ui();
 
     if (game_state.game_running && !game_state.is_ad_playing) {
         if (game_state.match_status === 'playing' || game_state.match_status === 'victory' || game_state.match_status === 'game over') {
