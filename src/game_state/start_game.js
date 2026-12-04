@@ -10,6 +10,27 @@ const canvas = document.getElementById('gameCanvas');
 function start_game () {
 
     const keep_muted = Boolean(game_state.audio_muted);
+    const keep_show_timer = Boolean(game_state.show_timer);
+
+    let saved_best = game_state.time?.best_match_time ?? null;
+    if (typeof saved_best !== 'number') {
+        try {
+            const stored_best = localStorage.getItem('amandas_house_best_match_time');
+            if (stored_best !== null && stored_best !== '' && !Number.isNaN(Number(stored_best))) {
+                saved_best = Number(stored_best);
+            }
+        } catch {}
+    }
+
+    let saved_last = game_state.time?.last_match_time ?? null;
+    if (typeof saved_last !== 'number') {
+        try {
+            const stored_last = localStorage.getItem('amandas_house_last_match_time');
+            if (stored_last !== null && stored_last !== '' && !Number.isNaN(Number(stored_last))) {
+                saved_last = Number(stored_last);
+            }
+        } catch {}
+    }
 
     game_message.textContent = '';
 
@@ -17,6 +38,7 @@ function start_game () {
 
     const standard_game_state = {
       is_ad_playing: false,
+      is_new_record: null,
       revived: false,
       collected_keys: [], // ex: [[row, col], ...]
       total_keys: 10,
@@ -24,6 +46,7 @@ function start_game () {
       game_running: true,
       match_status: 'menu', // menu, playing, victory, game over, paused
       paused_sound: [],
+      show_timer: keep_show_timer,
       solid_tiles: [1, 6, 7, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38], // to define obstacles
       time: {
 	last_frame_time: performance.now(),
@@ -33,7 +56,10 @@ function start_game () {
 	game_over_timer: 0,
 	victory_timer: 0,
 	creaky_wood_timer: 0,
-	revive_menu_timer: 5 // seconds
+	revive_menu_timer: 5, // seconds
+	match_timer: 0,
+        best_match_time: saved_best,
+	last_match_time: saved_last
       },
       assets: assets,
       map: map_copy,
@@ -46,8 +72,8 @@ function start_game () {
 	y: 32 * 39,
         width: 32,
         height: 32,
-	base_velocity: 1.5,
-        velocity: 1.5,
+	base_velocity: 15,
+        velocity: 15,
 	running_velocity: 4,
 	state: {
 	  action: 'standing',

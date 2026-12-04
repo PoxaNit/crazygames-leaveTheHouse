@@ -3,10 +3,17 @@ import start_game from '../game_state/start_game.js';
 
 const btn_play = document.getElementById('btn-play');
 const btn_sound = document.getElementById('btn-sound');
+const btn_timer = document.getElementById('btn-timer');
 
 function update_sound_ui() {
     if (btn_sound) {
         btn_sound.textContent = game_state.audio_muted ? 'SOUND: OFF' : 'SOUND: ON';
+    }
+}
+
+function update_timer_ui() {
+    if (btn_timer) {
+        btn_timer.textContent = game_state.show_timer ? 'TIMER: ON' : 'TIMER: OFF';
     }
 }
 
@@ -36,7 +43,6 @@ function unlock_all_sounds() {
     });
 }
 
-
 function set_audio_muted(muted) {
     game_state.audio_muted = Boolean(muted);
     update_sound_ui();
@@ -61,11 +67,16 @@ function set_audio_muted(muted) {
 
 function bind_main_menu() {
     game_state.audio_muted = false;
+    game_state.show_timer = Boolean(game_state.show_timer);
 
     btn_play?.addEventListener('click', () => {
         btn_play.blur();
 
+	const keep_show_timer = game_state.show_timer;
+
         start_game();
+
+        game_state.show_timer = keep_show_timer;
 
         if (!game_state.audio_muted) {
             unlock_all_sounds();
@@ -78,6 +89,12 @@ function bind_main_menu() {
     btn_sound?.addEventListener('click', () => {
         btn_sound.blur();
         set_audio_muted(!game_state.audio_muted);
+    });
+
+    btn_timer?.addEventListener('click', () => {
+        btn_timer.blur();
+        game_state.show_timer = !game_state.show_timer;
+        update_timer_ui();
     });
 
     try {
@@ -98,6 +115,7 @@ function bind_main_menu() {
     }
 
     update_sound_ui();
+    update_timer_ui();
 }
 
 export default bind_main_menu;
