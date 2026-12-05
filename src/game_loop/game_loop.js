@@ -25,6 +25,8 @@ function game_loop() {
 
     ui();
 
+    play();
+
     if (game_state.game_running && !game_state.is_ad_playing) {
         if (game_state.match_status === 'playing' || game_state.match_status === 'victory' || game_state.match_status === 'game over') {
             if (game_state.time) {
@@ -33,7 +35,6 @@ function game_loop() {
             }
 
             update_state();
-            play();
 
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             draw();

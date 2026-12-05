@@ -5,6 +5,8 @@ import key_collecting from './key_collecting/key_collecting.js';
 import screaming from './screaming/screaming.js';
 import locked_door from './locked_door/locked_door.js';
 import door_unlocked from './door_unlocked/door_unlocked.js';
+import menu from './menu/menu.js';
+import ambient from './ambient/ambient.js';
 
 const game_message = document.getElementById('game_message');
 
@@ -23,6 +25,10 @@ function play () {
     locked_door();
 
     door_unlocked();
+
+    menu();
+
+    ambient();
 
 }
 
