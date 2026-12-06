@@ -106,6 +106,40 @@
             user-select: none;
         }
 
+        /* Subtle corner container for Sound & Music buttons */
+        #audio-controls {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            display: flex;
+            gap: 8px;
+            z-index: 11;
+        }
+
+        .corner-btn {
+            padding: 7px 12px;
+            font-size: 12px;
+            font-family: monospace, sans-serif;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            background-color: rgba(44, 26, 4, 0.85);
+            color: #c9b8a8;
+            border: 1px solid rgba(235, 235, 235, 0.45);
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .corner-btn:hover {
+            background-color: #3a2214;
+            color: #ebebeb;
+            border-color: #ebebeb;
+        }
+
+        .corner-btn:active {
+            transform: scale(0.97);
+        }
+
+
         #main-menu h1 {
             font-size: clamp(24px, 4vw, 44px);
             margin: 0 0 18px 0;
@@ -279,21 +313,26 @@
 
         <!-- Main Menu / Game Over -->
         <div id="main-menu">
+            <div id="audio-controls">
+                <button id="btn-sound" class="corner-btn">SOUND: ON</button>
+                <button id="btn-music" class="corner-btn">MUSIC: ON</button>
+            </div>
+
             <h1>AMANDA'S HOUSE</h1>
 
             <div id="menu-stats">
-                <div id="best-time-box" style="display: none;">BEST TIME: <span id="best-time-text">--:--</span></div>
-                <div id="last-time-box" style="display: none;">LAST RUN: <span id="last-time-text">--:--</span></div>
+                <div id="best-time-box" style="display: none;">BEST TIME: <span id="best-time-text">--:--:--</span></div>
+                <div id="last-time-box" style="display: none;">LAST RUN: <span id="last-time-text">--:--:--</span></div>
             </div>
 
             <button id="btn-play" class="menu-btn" disabled>Loading...</button>
-            <button id="btn-sound" class="menu-btn secondary-btn">SOUND: ON</button>
             <button id="btn-timer" class="menu-btn secondary-btn">TIMER: OFF</button>
 
             <div id="controls-guide">
                 <span>ARROW KEYS</span>: Move &nbsp;|&nbsp; <span>HOLD R</span>: Run (makes noise) &nbsp;|&nbsp; <span>P</span>: Pause
             </div>
         </div>
+
 
         <!-- Revive Popup Menu -->
         <div id="revive-menu">
