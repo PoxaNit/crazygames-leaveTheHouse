@@ -9,7 +9,8 @@ const canvas = document.getElementById('gameCanvas');
 
 function start_game () {
 
-    const keep_muted = Boolean(game_state.audio_muted);
+    const keep_sound_muted = Boolean(game_state.sound_muted);
+    const keep_music_muted = Boolean(game_state.music_muted);
     const keep_show_timer = Boolean(game_state.show_timer);
 
     let saved_best = game_state.time?.best_match_time ?? null;
@@ -42,7 +43,8 @@ function start_game () {
       revived: false,
       collected_keys: [], // ex: [[row, col], ...]
       total_keys: 10,
-      audio_muted: keep_muted,
+      sound_muted: keep_sound_muted,
+      music_muted: keep_music_muted,
       game_running: true,
       match_status: 'menu', // menu, playing, victory, game over, paused
       paused_sound: [],

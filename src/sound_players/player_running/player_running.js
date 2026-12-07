@@ -11,7 +11,7 @@ function player_running() {
         game_state.player.moveable &&
         game_state.player.state?.action === 'running';
 
-    if (is_running && !game_state.audio_muted && game_state.match_status === 'playing') {
+    if (is_running && !game_state.sound_muted && game_state.match_status === 'playing') {
         sound.loop = true;
 
         if (sound.paused && !is_starting) {

@@ -12,7 +12,7 @@ function creaky_wood() {
     const is_stepping = check_tile_collision(game_state.player, 5);
     const is_standing = game_state.player.state?.action === 'standing';
 
-    if (!sound.paused && (sound.currentTime >= END_SEC || game_state.audio_muted)) {
+    if (!sound.paused && (sound.currentTime >= END_SEC || game_state.sound_muted)) {
         sound.pause();
         sound.currentTime = START_SEC;
     }
@@ -26,7 +26,7 @@ function creaky_wood() {
         return;
     }
 
-    if (game_state.time.creaky_wood_timer === 0 && !game_state.audio_muted) {
+    if (game_state.time.creaky_wood_timer === 0 && !game_state.sound_muted) {
         sound.currentTime = START_SEC;
         sound.play().catch(() => {});
     }

@@ -25,7 +25,7 @@ function door_unlocked() {
         if (delay_timer >= key_duration) {
             has_played = true;
 
-            if (game_state.audio_muted) return;
+            if (game_state.sound_muted) return;
 
             const sound = game_state.assets?.sounds?.door_unlocked;
             if (!sound) return;

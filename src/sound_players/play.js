@@ -8,28 +8,22 @@ import door_unlocked from './door_unlocked/door_unlocked.js';
 import menu from './menu/menu.js';
 import ambient from './ambient/ambient.js';
 
-const game_message = document.getElementById('game_message');
+function play() {
+    if (!game_state.sound_muted) {
+        player_running();
+        creaky_wood();
+        key_collecting();
+        screaming();
+        locked_door();
+        door_unlocked();
+    }
 
-function play () {
-
-    if (game_state.audio_muted) return;
-
-    player_running();
-
-    creaky_wood();
-
-    key_collecting();
-
-    screaming();
-
-    locked_door();
-
-    door_unlocked();
-
-    menu();
-
-    ambient();
+    if (!game_state.music_muted) {
+        menu();
+        ambient();
+    }
 
 }
 
 export default play;
+

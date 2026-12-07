@@ -9,7 +9,7 @@ function screaming () {
     const is_captured = game_state.monster.state?.action === 'captured_player';
 
     if (is_captured && !has_played) {
-        if (!game_state.audio_muted) {
+        if (!game_state.sound_muted) {
             sound.currentTime = 0;
             sound.play().catch(() => {});
         }

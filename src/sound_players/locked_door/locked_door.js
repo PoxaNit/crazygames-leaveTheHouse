@@ -26,7 +26,7 @@ function locked_door() {
         player.state.directions.includes('down');
 
     if (is_touching_locked_door && is_pushing_down) {
-        if (!is_locked_door_active && !game_state.audio_muted) {
+        if (!is_locked_door_active && !game_state.sound_muted) {
             const sound = game_state.assets?.sounds?.locked_door;
             if (sound) {
                 sound.currentTime = 0;
