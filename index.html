@@ -68,6 +68,21 @@
             z-index: 5;
         }
 
+        /* Subtle in-game controls reminder in bottom-left corner */
+        #hud-controls {
+            position: absolute;
+            bottom: 14px;
+            left: 18px;
+            margin: 0;
+            color: rgba(235, 235, 235, 0.55);
+            font-size: clamp(11px, 1.4vw, 14px);
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 0px #000;
+            pointer-events: none;
+            z-index: 5;
+        }
+
         /* Centered alert message legible over carpet tiles */
         #game_message2 {
             position: absolute;
@@ -340,8 +355,10 @@
         <!-- HUD messages inside the game screen -->
         <p id="game_message"></p>
 	<p id="new-record-text">NEW RECORD!</p>
-        <p id="hud-timer">00:00</p>
+        <p id="hud-timer">00:00:00.00</p>
         <p id="game_message2"></p>
+	<p id="hud-controls">[HOLD R] Run &nbsp;|&nbsp; [P] Pause</p>
+
 
         <!-- Loading Screen -->
         <div id="loading-screen">
