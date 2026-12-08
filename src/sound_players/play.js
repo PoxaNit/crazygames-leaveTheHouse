@@ -7,6 +7,7 @@ import locked_door from './locked_door/locked_door.js';
 import door_unlocked from './door_unlocked/door_unlocked.js';
 import menu from './menu/menu.js';
 import ambient from './ambient/ambient.js';
+import breathing from './breathing/breathing.js';
 
 function play() {
     if (!game_state.sound_muted) {
@@ -16,6 +17,7 @@ function play() {
         screaming();
         locked_door();
         door_unlocked();
+	breathing();
     }
 
     if (!game_state.music_muted) {

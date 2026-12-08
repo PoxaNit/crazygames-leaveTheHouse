@@ -6,6 +6,7 @@ import locked_door from './locked_door/locked_door.js';
 import door_unlocked from './door_unlocked/door_unlocked.js';
 import menu from './menu/menu.js';
 import ambient from './ambient/ambient.js';
+import breathing from './breathing/breathing.js';
 
 async function load_sounds() {
     await player_running();
@@ -16,6 +17,7 @@ async function load_sounds() {
     await door_unlocked();
     await menu();
     await ambient();
+    await breathing();
 
 }
 

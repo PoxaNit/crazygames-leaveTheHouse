@@ -7,7 +7,8 @@ let sounds = {
   locked_door: null,
   menu: null,
   ambient_1: null,
-  ambient_2: null
+  ambient_2: null,
+  breathing: null
 }
 
 export default sounds;

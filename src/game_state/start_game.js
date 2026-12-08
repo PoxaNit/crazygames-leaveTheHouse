@@ -76,8 +76,8 @@ function start_game () {
 	y: 32 * 39,
         width: 32,
         height: 32,
-	base_velocity: 15,
-        velocity: 15,
+	base_velocity: 1.5,
+        velocity: 1.5,
 	running_velocity: 4,
 	state: {
 	  action: 'standing',
