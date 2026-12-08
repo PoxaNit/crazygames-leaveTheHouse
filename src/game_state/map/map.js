@@ -48,6 +48,10 @@ let map = {
     rows: 42,
     tile_size: 32,
     drawable: true,
+    effects: {
+      vignette: true,
+      shadows: true
+    },
     layout: raw_rows.map(row => row.split(',').map(Number))
 };
 
