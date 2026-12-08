@@ -2,6 +2,7 @@ import game_state from '../../../game_state/game_state.js';
 import format_time_hhmmss from '../../time/format_time_hhmmss.js';
 
 const m_menu = document.getElementById('main-menu');
+const game_message = document.getElementById('game_message');
 const menu_stats = document.getElementById('menu-stats');
 const best_time_box = document.getElementById('best-time-box');
 const best_time_text = document.getElementById('best-time-text');
@@ -15,6 +16,10 @@ function main_menu() {
     if (!m_menu) return;
 
     if (game_state.match_status === 'menu') {
+        if (game_message) {
+            game_message.textContent = '';
+        }
+
         if (ctx && canvas) {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
         }

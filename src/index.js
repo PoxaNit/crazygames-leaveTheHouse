@@ -16,6 +16,7 @@ if (window.CrazyGames?.SDK) {
 }
 
 await load_assets();
+game_state.game_loading = false;
 
 if (btn_play) {
     btn_play.disabled = false;

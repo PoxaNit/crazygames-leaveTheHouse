@@ -12,6 +12,7 @@ function start_game () {
     const keep_sound_muted = Boolean(game_state.sound_muted);
     const keep_music_muted = Boolean(game_state.music_muted);
     const keep_show_timer = Boolean(game_state.show_timer);
+    const keep_game_loading = game_state.game_loading !== undefined ? Boolean(game_state.game_loading) : true;
 
     let saved_best = game_state.time?.best_match_time ?? null;
     if (typeof saved_best !== 'number') {
@@ -45,6 +46,7 @@ function start_game () {
       total_keys: 10,
       sound_muted: keep_sound_muted,
       music_muted: keep_music_muted,
+      game_loading: keep_game_loading,
       game_running: true,
       match_status: 'menu', // menu, playing, victory, game over, paused
       paused_sound: [],
@@ -74,8 +76,8 @@ function start_game () {
 	y: 32 * 39,
         width: 32,
         height: 32,
-	base_velocity: 1.5,
-        velocity: 1.5,
+	base_velocity: 15,
+        velocity: 15,
 	running_velocity: 4,
 	state: {
 	  action: 'standing',

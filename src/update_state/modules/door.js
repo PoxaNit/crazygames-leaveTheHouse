@@ -7,7 +7,6 @@ let must_show_game_message2 = false;
 function door() {
     const game_message = document.getElementById('game_message');
     const game_message2 = document.getElementById('game_message2');
-    const new_record_el = document.getElementById('new-record-text');
 
     const player = game_state.player;
     const layout = game_state.map.layout;
@@ -39,14 +38,15 @@ function door() {
             window.CrazyGames?.SDK?.game?.gameplayStop?.();
             game_state.match_status = 'victory';
 
-            const final_time = Math.floor(game_state.time.match_timer);
+            // Preserva precisão de 2 casas decimais (centésimos) igual à exibida no cronômetro
+            const final_time = Math.floor(game_state.time.match_timer * 100) / 100;
             game_state.time.last_match_time = final_time;
             try {
                 localStorage.setItem('amandas_house_last_match_time', String(final_time));
             } catch {}
 
             const current_best = typeof game_state.time.best_match_time === 'number'
-                ? Math.floor(game_state.time.best_match_time)
+                ? Math.floor(game_state.time.best_match_time * 100) / 100
                 : null;
 
             if (current_best === null || final_time < current_best) {
@@ -60,10 +60,8 @@ function door() {
             }
         }
 
+
         if (game_message) game_message.textContent = 'Victory!';
-        if (new_record_el) {
-            new_record_el.style.display = game_state.is_new_record ? 'block' : 'none';
-        }
 
         game_state.player.moveable = false;
         game_state.monster.drawable = false;
@@ -71,7 +69,6 @@ function door() {
         game_state.map.drawable = false;
 
         if (game_state.time.victory_timer >= 3.0) {
-            if (new_record_el) new_record_el.style.display = 'none';
             game_state.is_new_record = false;
             game_state.match_status = 'menu';
         }
