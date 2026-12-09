@@ -20,7 +20,7 @@ function bind_inputs() {
 
         if (e.key === 'e' && !game_state.game_running) start_game();
 
-        if (e.key === 'r') input_state.r = true;
+        if (e.key === 'r' || e.key === 'R') input_state.r = true;
     });
 
     document.addEventListener('keyup', e => {
@@ -31,7 +31,7 @@ function bind_inputs() {
 
         if (e.key === 'p') input_state.p = false;
 
-        if (e.key === 'r') input_state.r = false;
+        if (e.key === 'r' || e.key === 'R') input_state.r = false;
     });
 }
 
