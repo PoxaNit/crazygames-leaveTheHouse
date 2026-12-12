@@ -10,6 +10,7 @@ import bed from './bed/bed.js';
 import stove from './stove/stove.js';
 import amanda from './amanda/amanda.js';
 import player from './player/player.js';
+import counter from './counter/counter.js';
 
 async function load_sprites () {
 
@@ -36,6 +37,8 @@ async function load_sprites () {
     await amanda();
 
     await player();
+
+    await counter();
 
 }
 

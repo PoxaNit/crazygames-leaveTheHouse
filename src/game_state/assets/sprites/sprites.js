@@ -12,7 +12,8 @@ let sprites = {
   bed: null,
   stove: null,
   amanda: null,
-  player: null
+  player: null,
+  counter: null
 }
 
 export default sprites;

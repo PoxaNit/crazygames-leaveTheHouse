@@ -51,7 +51,7 @@ function start_game () {
       match_status: 'menu', // menu, playing, victory, game over, paused
       paused_sound: [],
       show_timer: keep_show_timer,
-      solid_tiles: [1, 6, 7, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38], // to define obstacles
+      solid_tiles: [1, 6, 7, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39], // to define obstacles
       time: {
 	last_frame_time: performance.now(),
 	delta_time: 0,
@@ -76,8 +76,8 @@ function start_game () {
 	y: 32 * 39,
         width: 32,
         height: 32,
-	base_velocity: 15,
-        velocity: 15,
+	base_velocity: 1.5,
+        velocity: 1.5,
 	running_velocity: 4,
 	state: {
 	  action: 'standing',

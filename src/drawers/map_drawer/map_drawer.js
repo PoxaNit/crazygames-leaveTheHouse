@@ -21,6 +21,7 @@ function map_drawer() {
     const sprite_door_sheet = game_state.assets?.sprites?.door;
     const sprite_bed_sheet = game_state.assets?.sprites?.bed;
     const sprite_stove_sheet = game_state.assets?.sprites?.stove;
+    const sprite_counter = game_state.assets?.sprites?.counter;
 
     if (
         !sprite_floor ||
@@ -167,6 +168,10 @@ function map_drawer() {
                     sx, sy, tile_size, tile_size,
                     screen_x, screen_y, tile_size, tile_size
                 );
+            }
+
+            if (tile_type === 39 && sprite_counter) {
+                ctx.drawImage(sprite_counter, screen_x, screen_y, tile_size, tile_size);
             }
 
         }
