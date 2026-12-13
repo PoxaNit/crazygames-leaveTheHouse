@@ -11,6 +11,7 @@ import stove from './stove/stove.js';
 import amanda from './amanda/amanda.js';
 import player from './player/player.js';
 import counter from './counter/counter.js';
+import sofa from './sofa/sofa.js';
 
 async function load_sprites () {
 
@@ -39,6 +40,8 @@ async function load_sprites () {
     await player();
 
     await counter();
+
+    await sofa();
 
 }
 

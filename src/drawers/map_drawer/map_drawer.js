@@ -22,6 +22,7 @@ function map_drawer() {
     const sprite_bed_sheet = game_state.assets?.sprites?.bed;
     const sprite_stove_sheet = game_state.assets?.sprites?.stove;
     const sprite_counter = game_state.assets?.sprites?.counter;
+    const sprite_sofa_sheet = game_state.assets?.sprites?.sofa;
 
     if (
         !sprite_floor ||
@@ -172,6 +173,17 @@ function map_drawer() {
 
             if (tile_type === 39 && sprite_counter) {
                 ctx.drawImage(sprite_counter, screen_x, screen_y, tile_size, tile_size);
+            }
+
+            if ((tile_type === 40 || tile_type === 41) && sprite_sofa_sheet) {
+                const sofa_index = tile_type - 40;
+                const sx = sofa_index * tile_size;
+
+                ctx.drawImage(
+                    sprite_sofa_sheet,
+                    sx, 0, tile_size, tile_size,
+                    screen_x, screen_y, tile_size, tile_size
+                );
             }
 
         }

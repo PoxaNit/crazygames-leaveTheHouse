@@ -4,6 +4,11 @@ let has_played = false;
 let delay_timer = 0;
 
 function door_unlocked() {
+
+    if (game_state.match_status === 'paused') {
+        return;
+    }
+
     if (game_state.match_status !== 'playing') {
         has_played = false;
         delay_timer = 0;
