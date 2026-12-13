@@ -18,8 +18,8 @@ function bind_revive_menu() {
         const saved_show_timer = game_state.show_timer;
         const saved_match_timer = game_state.time.match_timer;
 
-//        show_rewarded_ad(
-//            () => {
+        show_rewarded_ad(
+            () => {
                 start_game();
 
                 saved_keys.forEach(([row, col]) => {
@@ -32,11 +32,11 @@ function bind_revive_menu() {
                 game_state.revived = true;
                 game_state.match_status = 'playing';
                 window.CrazyGames?.SDK?.game?.gameplayStart?.();
-//            },
-//            () => {
+            },
+            () => {
                 game_state.time.revive_menu_timer = 0;
-//            }
-//        );
+            }
+        );
     });
 }
 

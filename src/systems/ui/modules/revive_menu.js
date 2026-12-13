@@ -1,7 +1,14 @@
 import game_state from '../../../game_state/game_state.js';
+import { show_midgame_ad_if_needed } from '../../../sdk/ad_manager.js';
 
 const r_menu = document.getElementById('revive-menu');
 const revive_timer_text = document.getElementById('revive-timer-text');
+
+function exit_to_menu() {
+    r_menu.style.display = 'none';
+    show_midgame_ad_if_needed();
+    game_state.match_status = 'menu';
+}
 
 function revive_menu() {
     if (!r_menu) return;
@@ -17,8 +24,7 @@ function revive_menu() {
     }
 
     if (game_state.revived) {
-        r_menu.style.display = 'none';
-        game_state.match_status = 'menu';
+        exit_to_menu();
         return;
     }
 
@@ -31,8 +37,7 @@ function revive_menu() {
     }
 
     if (game_state.time.revive_menu_timer <= 0.0) {
-        r_menu.style.display = 'none';
-        game_state.match_status = 'menu';
+        exit_to_menu();
     }
 }
 

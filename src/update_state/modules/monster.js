@@ -2,7 +2,6 @@ import input_state from '../../input/input_state/input_state.js';
 import game_state from '../../game_state/game_state.js';
 import entity_is_in_area from '../../systems/collisions/entity_is_in_area.js';
 import process_movement from '../../systems/movement/process_movement.js';
-import { show_midgame_ad_if_needed } from '../../sdk/ad_manager.js';
 
 const game_message = document.getElementById('game_message');
 const revive_menu = document.getElementById('revive-menu');
