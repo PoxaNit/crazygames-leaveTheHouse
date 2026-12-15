@@ -196,6 +196,17 @@
             text-align: center;
         }
 
+        #menu-lore {
+            margin: 26px 0 0 0;
+            max-width: 460px;
+            padding: 0 16px;
+            font-size: clamp(12px, 1.4vw, 14px);
+            line-height: 1.5;
+            color: rgba(201, 184, 168, 0.85);
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
         /* Best Time & Last Run stats panel */
         #menu-stats {
             display: none; /* Shown dynamically when best_time or last_time exists */
@@ -376,6 +387,8 @@
 
             <h1>AMANDA'S HOUSE</h1>
 
+
+
             <div id="menu-stats">
                 <div id="best-time-box" style="display: none;">BEST TIME: <span id="best-time-text">--:--:--.--</span></div>
                 <div id="last-time-box" style="display: none;">LAST WIN: <span id="last-time-text">--:--:--.--</span></div>
@@ -387,6 +400,8 @@
             <div id="controls-guide">
                 <span>ARROW KEYS</span>: Move &nbsp;|&nbsp; <span>HOLD R</span>: Run (makes noise) &nbsp;|&nbsp; <span>P</span>: Pause
             </div>
+            <p id="menu-lore">Amanda is blind — she hunts by sound.<br>Collect all the keys and escape quietly.</p>
+
         </div>
 
 
